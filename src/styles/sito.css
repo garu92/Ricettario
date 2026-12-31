@@ -4,29 +4,20 @@
    ========================================================================= */
 
 /*
-  Tavolozza: fondo chiaro freddo, verde basilico per azioni e link, giallo limone come
-  unico colore squillante. Le tinte delle sezioni stanno in src/data/sezioni.ts.
+  I colori delle palette (--carta, --inchiostro, --accento, --copertina, --spicco...) arrivano
+  da src/data/palette.ts, quelli delle sezioni da src/data/sezioni.ts. Qui restano solo i
+  valori che non cambiano da una palette all'altra.
 */
 :root {
   color-scheme: light dark;
 
-  --carta: #f5f8f6;
-  --carta-alt: #e9f0ec;
-  --carta-scheda: #ffffff;
-  --inchiostro: #13211c;
-  --inchiostro-tenue: #52635c;
-  --bordo: #d5e0da;
-  --accento: #0b6b50;
-  --accento-tenue: #dcf1e8;
   --conferma: #0b6b50;
   --errore: #b3261e;
   --errore-tenue: #fbe6e4;
-  --limone: #ffd84d;
-  --copertina: #0b4d3b;
-  --copertina-testo: #f3fbf7;
-  --copertina-tenue: #bfdcd0;
+  --copertina-testo: #ffffff;
+  --su-spicco: #1b1b1b;
   --forza-tinta: 20%;
-  --ombra: 0 1px 2px rgba(19, 33, 28, 0.05), 0 12px 28px -14px rgba(19, 33, 28, 0.25);
+  --ombra: 0 1px 2px rgba(20, 25, 30, 0.05), 0 12px 28px -14px rgba(20, 25, 30, 0.25);
 
   --titoli: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -37,18 +28,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --carta: #0d1412;
-    --carta-alt: #17211d;
-    --carta-scheda: #141d1a;
-    --inchiostro: #e8f1ec;
-    --inchiostro-tenue: #9db0a7;
-    --bordo: #293833;
-    --accento: #63d4aa;
-    --accento-tenue: #12352a;
     --conferma: #63d4aa;
     --errore: #ff9d94;
     --errore-tenue: #3d1c1a;
-    --copertina: #0c3328;
     --forza-tinta: 28%;
     --ombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.8);
   }
@@ -188,6 +170,27 @@ img {
 }
 
 /* Le sezioni sono otto: su schermi stretti scorrono di lato invece di andare a capo. */
+.navigazione .pulsante-impostazioni {
+  display: grid;
+  place-items: center;
+  padding: 0.45rem;
+}
+
+@media (max-width: 26rem) {
+  .testata__interno {
+    gap: 0.3rem 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .testata__interno .navigazione {
+    gap: 0;
+  }
+
+  .testata__interno .navigazione a {
+    padding-inline: 0.5rem;
+  }
+}
+
 .navigazione--sezioni {
   overflow-x: auto;
   scrollbar-width: none;
@@ -256,23 +259,23 @@ img {
 }
 
 .copertina :focus-visible {
-  outline-color: var(--limone);
+  outline-color: var(--spicco);
 }
 
-/* L'azione principale della home: il giallo si usa solo qui. */
+/* L'azione principale della home. */
 .pulsante-libro {
   display: inline-block;
   margin-top: 2rem;
   padding: 0.75rem 1.4rem;
   border-radius: 999px;
-  background: var(--limone);
-  color: #13211c;
+  background: var(--spicco);
+  color: var(--su-spicco);
   font-weight: 600;
   text-decoration: none;
 }
 
 .pulsante-libro:hover {
-  background: color-mix(in srgb, var(--limone) 80%, white);
+  background: color-mix(in srgb, var(--spicco) 80%, white);
 }
 
 .copertina .avviso {
@@ -287,7 +290,7 @@ img {
 }
 
 .copertina .copertina__occhiello {
-  color: var(--limone);
+  color: var(--spicco);
 }
 
 .copertina p.sottotitolo {
@@ -1086,6 +1089,112 @@ img {
   display: block;
   font-size: 0.83rem;
   color: var(--inchiostro-tenue);
+}
+
+/* ---------- Impostazioni: scelta della palette --------------------------- */
+
+.scelta-palette {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.scelta-palette legend {
+  padding: 0;
+  font-family: var(--titoli);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.scelta-palette > p {
+  margin: 0.4rem 0 1.5rem;
+}
+
+/* Ogni scheda porta il proprio data-palette: i colori qui dentro sono i suoi. */
+.palette {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--carta-scheda);
+  color: var(--inchiostro);
+  cursor: pointer;
+}
+
+.palette:hover {
+  border-color: var(--accento);
+}
+
+.palette:has(input:checked) {
+  border-color: var(--accento);
+  box-shadow: 0 0 0 2px var(--accento);
+}
+
+.palette:has(input:focus-visible) {
+  outline: 2px solid var(--accento);
+  outline-offset: 5px;
+}
+
+.palette__anteprima {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 1.2rem;
+  background: var(--copertina);
+  color: var(--copertina-testo);
+}
+
+.palette__titolo {
+  font-family: var(--titoli);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.palette__spicco {
+  width: 3.2rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--spicco);
+}
+
+.palette__testo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.2rem;
+}
+
+.palette__testo input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accento);
+}
+
+.palette__testo input:focus-visible {
+  outline: none;
+}
+
+.palette__descrizione {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--inchiostro-tenue);
+}
+
+.palette__accento {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background: var(--accento-tenue);
+  color: var(--accento);
+  font-family: var(--titoli);
+  font-weight: 700;
 }
 
 /* ---------- Stampa dalla singola scheda ---------------------------------- */

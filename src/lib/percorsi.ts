@@ -24,6 +24,7 @@ export const urlAutori = () => percorso('autori');
 export const urlCerca = () => percorso('cerca');
 export const urlStampa = () => percorso('stampa');
 export const urlModifica = () => percorso('modifica');
+export const urlImpostazioni = () => percorso('impostazioni');
 
 /** Il PDF non passa da Astro: è un file statico servito da /pdf/. */
 export const urlPdf = () => percorso('pdf', 'ricettario-marano.pdf').replace(/\/$/, '');
