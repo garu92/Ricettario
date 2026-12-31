@@ -2,6 +2,12 @@
 
 Ogni push su `main` produce una nuova edizione del ricettario, con il PDF rigenerato.
 
+## v0.13.0 — 2026-12-31
+
+### Modifiche al ricettario
+
+- feat: diciotto palette, di cui sei sempre chiare, e icona a ingranaggio (#5)
+
 ## v0.12.0 — 2026-12-31
 
 ### Modifiche al ricettario
