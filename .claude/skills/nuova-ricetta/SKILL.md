@@ -26,7 +26,7 @@ fallisce. Meglio scoprirlo scrivendo bene il file che dopo.
 ---
 titolo: Nome della ricetta
 sezione: primi
-autore: nonna-rosa            # id del file in src/content/autori/
+autore: giulio-marano         # id del file in src/content/autori/
 descrizione: Una o due righe che raccontano il piatto.
 porzioni: 4
 unitaPorzioni: persone        # oppure: biscotti, vasetti, litri…
