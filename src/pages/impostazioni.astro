@@ -1,6 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CHIAVE_PALETTE, PALETTE } from '../data/palette';
+
+const gruppi = [
+  {
+    nome: 'Sempre chiare',
+    nota: 'Colori pastello, anche se il dispositivo è in modalità scura.',
+    palette: PALETTE.filter((p) => !p.scuro),
+  },
+  {
+    nome: 'Chiare o scure',
+    nota: 'Seguono la modalità del tuo dispositivo.',
+    palette: PALETTE.filter((p) => p.scuro),
+  },
+];
 ---
 
 <Base titolo="Impostazioni" descrizione="Scegli i colori del ricettario.">
@@ -10,29 +23,36 @@ import { CHIAVE_PALETTE, PALETTE } from '../data/palette';
       <fieldset class="scelta-palette" data-chiave={CHIAVE_PALETTE}>
         <legend>Colori del sito</legend>
         <p class="ricetta__descrizione">
-          La scelta vale subito e resta in questo browser. Il chiaro e lo scuro seguono il tuo
-          dispositivo; il libro in PDF non cambia.
+          La scelta vale subito e resta in questo browser. Il libro in PDF non cambia.
         </p>
-        <div class="griglia">
-          {
-            PALETTE.map((p, i) => (
-              <label class="palette" data-palette={p.id}>
-                <span class="palette__anteprima" aria-hidden="true">
-                  <span class="palette__titolo">Ricettario</span>
-                  <span class="palette__spicco" />
-                </span>
-                <span class="palette__testo">
-                  <input type="radio" name="palette" value={p.id} checked={i === 0} />
-                  <span>
-                    <strong>{p.nome}</strong>
-                    <span class="palette__descrizione">{p.descrizione}</span>
-                  </span>
-                  <span class="palette__accento" aria-hidden="true">1</span>
-                </span>
-              </label>
-            ))
-          }
-        </div>
+        {
+          gruppi.map((g) => (
+            <>
+              <h2>{g.nome}</h2>
+              <p>{g.nota}</p>
+              <div class="griglia">
+                {
+                  g.palette.map((p) => (
+                    <label class="palette" data-palette={p.id}>
+                      <span class="palette__anteprima" aria-hidden="true">
+                        <span class="palette__titolo">Ricettario</span>
+                        <span class="palette__spicco" />
+                      </span>
+                      <span class="palette__testo">
+                        <input type="radio" name="palette" value={p.id} checked={p === PALETTE[0]} />
+                        <span>
+                          <strong>{p.nome}</strong>
+                          <span class="palette__descrizione">{p.descrizione}</span>
+                        </span>
+                        <span class="palette__accento" aria-hidden="true">1</span>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </>
+          ))
+        }
       </fieldset>
       <p id="esito-palette" role="status"></p>
     </section>

@@ -4,36 +4,15 @@
    ========================================================================= */
 
 /*
-  I colori delle palette (--carta, --inchiostro, --accento, --copertina, --spicco...) arrivano
-  da src/data/palette.ts, quelli delle sezioni da src/data/sezioni.ts. Qui restano solo i
-  valori che non cambiano da una palette all'altra.
+  Colori, ombre e modalità chiara o scura arrivano da src/data/palette.ts, le tinte delle
+  sezioni da src/data/sezioni.ts. Qui resta solo quello che non è un colore.
 */
 :root {
-  color-scheme: light dark;
-
-  --conferma: #0b6b50;
-  --errore: #b3261e;
-  --errore-tenue: #fbe6e4;
-  --copertina-testo: #ffffff;
-  --su-spicco: #1b1b1b;
-  --forza-tinta: 20%;
-  --ombra: 0 1px 2px rgba(20, 25, 30, 0.05), 0 12px 28px -14px rgba(20, 25, 30, 0.25);
-
   --titoli: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --larghezza: 72rem;
   --raggio: 14px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --conferma: #63d4aa;
-    --errore: #ff9d94;
-    --errore-tenue: #3d1c1a;
-    --forza-tinta: 28%;
-    --ombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.8);
-  }
 }
 
 *,
@@ -275,7 +254,7 @@ img {
 }
 
 .pulsante-libro:hover {
-  background: color-mix(in srgb, var(--spicco) 80%, white);
+  background: color-mix(in srgb, var(--spicco) 85%, var(--copertina-testo));
 }
 
 .copertina .avviso {
@@ -1112,6 +1091,17 @@ img {
 }
 
 /* Ogni scheda porta il proprio data-palette: i colori qui dentro sono i suoi. */
+.scelta-palette h2 {
+  margin: 2.25rem 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.scelta-palette h2 + p {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--inchiostro-tenue);
+}
+
 .palette {
   display: block;
   overflow: hidden;
