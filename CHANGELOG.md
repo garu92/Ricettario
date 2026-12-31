@@ -2,6 +2,12 @@
 
 Ogni push su `main` produce una nuova edizione del ricettario, con il PDF rigenerato.
 
+## v0.11.0 — 2026-12-31
+
+### Modifiche al ricettario
+
+- feat: nuova interfaccia del sito, più moderna (#3)
+
 ## v0.10.0 — 2026-11-02
 
 ### Ricette aggiunte
