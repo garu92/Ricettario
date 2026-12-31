@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { CHIAVE_PALETTE, PALETTE } from '../data/palette';
+---
+
+<Base titolo="Impostazioni" descrizione="Scegli i colori del ricettario.">
+  <div class="contenitore">
+    <section class="sezione-blocco">
+      <h1>Impostazioni</h1>
+      <fieldset class="scelta-palette" data-chiave={CHIAVE_PALETTE}>
+        <legend>Colori del sito</legend>
+        <p class="ricetta__descrizione">
+          La scelta vale subito e resta in questo browser. Il chiaro e lo scuro seguono il tuo
+          dispositivo; il libro in PDF non cambia.
+        </p>
+        <div class="griglia">
+          {
+            PALETTE.map((p, i) => (
+              <label class="palette" data-palette={p.id}>
+                <span class="palette__anteprima" aria-hidden="true">
+                  <span class="palette__titolo">Ricettario</span>
+                  <span class="palette__spicco" />
+                </span>
+                <span class="palette__testo">
+                  <input type="radio" name="palette" value={p.id} checked={i === 0} />
+                  <span>
+                    <strong>{p.nome}</strong>
+                    <span class="palette__descrizione">{p.descrizione}</span>
+                  </span>
+                  <span class="palette__accento" aria-hidden="true">1</span>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <p id="esito-palette" role="status"></p>
+    </section>
+  </div>
+
+  <script>
+    const gruppo = document.querySelector<HTMLElement>('.scelta-palette')!;
+    const esito = document.getElementById('esito-palette')!;
+    const voci = [...gruppo.querySelectorAll<HTMLInputElement>('input[name="palette"]')];
+
+    // Lo script in testa alla pagina ha già applicato la scelta salvata: qui la si rispecchia.
+    const attuale = document.documentElement.dataset.palette;
+    for (const voce of voci) if (voce.value === attuale) voce.checked = true;
+
+    gruppo.addEventListener('change', (evento) => {
+      const scelta = (evento.target as HTMLInputElement).value;
+      document.documentElement.dataset.palette = scelta;
+      try {
+        localStorage.setItem(gruppo.dataset.chiave!, scelta);
+        esito.textContent = '';
+      } catch {
+        esito.textContent =
+          'Questo browser non permette di salvare la scelta: vale solo per questa pagina.';
+      }
+    });
+  </script>
+</Base>
