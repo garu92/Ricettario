@@ -1,4 +1,5 @@
 ---
+import { trovaSezione } from '../data/sezioni';
 import { formattaDurata, formattaPorzioni, tempoTotale } from '../lib/formato';
 import { urlRicetta } from '../lib/percorsi';
 import type { Ricetta } from '../lib/ricettario';
@@ -6,13 +7,17 @@ import type { Ricetta } from '../lib/ricettario';
 interface Props {
   ricetta: Ricetta;
   autore?: string;
+  /** Da spegnere dove la sezione è già il titolo della pagina. */
+  mostraSezione?: boolean;
 }
 
-const { ricetta, autore } = Astro.props;
+const { ricetta, autore, mostraSezione = true } = Astro.props;
 const d = ricetta.data;
+const sezione = trovaSezione(d.sezione);
 ---
 
-<a class="card-ricetta" href={urlRicetta(ricetta.id)}>
+<a class="card-ricetta" href={urlRicetta(ricetta.id)} style={`--tinta:${sezione?.tinta}`}>
+  {mostraSezione && <span class="card-ricetta__sezione">{sezione?.nome}</span>}
   <h3>{d.titolo}</h3>
   {autore && <span class="ricetta__firma" style="font-size:.9rem">di {autore}</span>}
   {d.descrizione && <p class="card-ricetta__descrizione">{d.descrizione}</p>}

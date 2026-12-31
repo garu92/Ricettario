@@ -1,7 +1,6 @@
 ---
-import '@fontsource/eb-garamond/400.css';
-import '@fontsource/eb-garamond/600.css';
-import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/bricolage-grotesque/600.css';
+import '@fontsource/bricolage-grotesque/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
@@ -43,17 +42,7 @@ const percorsoCorrente = Astro.url.pathname;
           Ricettario
           <small>Famiglia Marano</small>
         </a>
-        <nav class="navigazione" aria-label="Sezioni del ricettario">
-          {
-            SEZIONI.map((s) => (
-              <a
-                href={urlSezione(s.id)}
-                aria-current={sezioneAttiva === s.id ? 'page' : undefined}
-              >
-                {s.nome}
-              </a>
-            ))
-          }
+        <nav class="navigazione" aria-label="Strumenti">
           <a href={urlAutori()} aria-current={percorsoCorrente.includes('/autori') ? 'page' : undefined}>
             Autori
           </a>
@@ -63,6 +52,15 @@ const percorsoCorrente = Astro.url.pathname;
           <a class="pulsante-pdf" href={urlPdf()} download>PDF ↓</a>
         </nav>
       </div>
+      <nav class="contenitore navigazione navigazione--sezioni" aria-label="Sezioni del ricettario">
+        {
+          SEZIONI.map((s) => (
+            <a href={urlSezione(s.id)} aria-current={sezioneAttiva === s.id ? 'page' : undefined}>
+              {s.nome}
+            </a>
+          ))
+        }
+      </nav>
     </header>
 
     <main id="contenuto">
@@ -82,5 +80,15 @@ const percorsoCorrente = Astro.url.pathname;
         </p>
       </div>
     </footer>
+
+    <script>
+      // Sul telefono il menu delle sezioni scorre: quella aperta deve essere visibile subito.
+      const menu = document.querySelector<HTMLElement>('.navigazione--sezioni');
+      const attiva = menu?.querySelector<HTMLElement>('[aria-current="page"]');
+      if (menu && attiva) {
+        const scarto = attiva.getBoundingClientRect().left - menu.getBoundingClientRect().left;
+        menu.scrollLeft += scarto - (menu.clientWidth - attiva.offsetWidth) / 2;
+      }
+    </script>
   </body>
 </html>

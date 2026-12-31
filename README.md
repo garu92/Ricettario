@@ -18,7 +18,7 @@ Crea `src/content/ricette/<nome-ricetta>.md`:
 ---
 titolo: Ragù della domenica
 sezione: primi                # antipasti primi secondi contorni lievitati dolci conserve bevande
-autore: nonna-rosa            # un file in src/content/autori/
+autore: giulio-marano         # un file in src/content/autori/
 descrizione: Il sugo che cuoce dalle sette del mattino.
 porzioni: 8
 tempoPreparazione: 30         # sempre in minuti

@@ -3,37 +3,54 @@
    Il libro stampato ha il suo foglio di stile dedicato (libro.css).
    ========================================================================= */
 
+/*
+  Tavolozza: fondo chiaro freddo, verde basilico per azioni e link, giallo limone come
+  unico colore squillante. Le tinte delle sezioni stanno in src/data/sezioni.ts.
+*/
 :root {
-  --carta: #faf7f0;
-  --carta-alt: #f2ece0;
-  --carta-scheda: #fffdf8;
-  --inchiostro: #2c2723;
-  --inchiostro-tenue: #6b6259;
-  --bordo: #e0d7c6;
-  --accento: #a8452c;
-  --accento-tenue: #f6e7e1;
-  --oliva: #6a7a4a;
-  --ombra: 0 1px 2px rgba(44, 39, 35, 0.06), 0 8px 24px -12px rgba(44, 39, 35, 0.18);
+  color-scheme: light dark;
 
-  --serif: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --carta: #f5f8f6;
+  --carta-alt: #e9f0ec;
+  --carta-scheda: #ffffff;
+  --inchiostro: #13211c;
+  --inchiostro-tenue: #52635c;
+  --bordo: #d5e0da;
+  --accento: #0b6b50;
+  --accento-tenue: #dcf1e8;
+  --conferma: #0b6b50;
+  --errore: #b3261e;
+  --errore-tenue: #fbe6e4;
+  --limone: #ffd84d;
+  --copertina: #0b4d3b;
+  --copertina-testo: #f3fbf7;
+  --copertina-tenue: #bfdcd0;
+  --forza-tinta: 20%;
+  --ombra: 0 1px 2px rgba(19, 33, 28, 0.05), 0 12px 28px -14px rgba(19, 33, 28, 0.25);
+
+  --titoli: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --larghezza: 68rem;
-  --raggio: 10px;
+  --larghezza: 72rem;
+  --raggio: 14px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --carta: #17140f;
-    --carta-alt: #201c16;
-    --carta-scheda: #221e18;
-    --inchiostro: #f0e9dd;
-    --inchiostro-tenue: #a99f91;
-    --bordo: #373026;
-    --accento: #e59078;
-    --accento-tenue: #3a231c;
-    --oliva: #a3b57a;
-    --ombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+    --carta: #0d1412;
+    --carta-alt: #17211d;
+    --carta-scheda: #141d1a;
+    --inchiostro: #e8f1ec;
+    --inchiostro-tenue: #9db0a7;
+    --bordo: #293833;
+    --accento: #63d4aa;
+    --accento-tenue: #12352a;
+    --conferma: #63d4aa;
+    --errore: #ff9d94;
+    --errore-tenue: #3d1c1a;
+    --copertina: #0c3328;
+    --forza-tinta: 28%;
+    --ombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.8);
   }
 }
 
@@ -61,7 +78,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--serif);
+  font-family: var(--titoli);
   font-weight: 600;
   line-height: 1.15;
   margin: 0 0 0.4em;
@@ -111,8 +128,8 @@ img {
 
 .testata {
   border-bottom: 1px solid var(--bordo);
-  background: color-mix(in srgb, var(--carta) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--carta) 90%, transparent);
+  backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -121,56 +138,82 @@ img {
 .testata__interno {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding-block: 0.85rem;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  padding-block: 0.7rem 0.4rem;
 }
 
 .marchio {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-family: var(--titoli);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-decoration: none;
   line-height: 1.1;
-  display: flex;
-  flex-direction: column;
 }
 
 .marchio small {
+  display: block;
   font-family: var(--sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
   color: var(--inchiostro-tenue);
   font-weight: 500;
 }
 
 .navigazione {
   display: flex;
-  gap: 1.1rem;
-  margin-left: auto;
-  flex-wrap: wrap;
-  font-size: 0.92rem;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
 }
 
 .navigazione a {
+  flex: none;
   text-decoration: none;
   color: var(--inchiostro-tenue);
-  padding-block: 0.2rem;
-  border-bottom: 2px solid transparent;
-}
-
-.navigazione a:hover,
-.navigazione a[aria-current='page'] {
-  color: var(--inchiostro);
-  border-bottom-color: var(--accento);
-}
-
-.navigazione .pulsante-pdf {
-  border: 1px solid var(--bordo);
+  padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  padding: 0.25rem 0.85rem;
-  background: var(--carta-scheda);
+}
+
+.navigazione a:hover {
+  color: var(--inchiostro);
+  background: var(--carta-alt);
+}
+
+.navigazione a[aria-current='page'] {
+  color: var(--accento);
+  background: var(--accento-tenue);
+  font-weight: 600;
+}
+
+/* Le sezioni sono otto: su schermi stretti scorrono di lato invece di andare a capo. */
+.navigazione--sezioni {
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.6rem;
+  font-size: 0.86rem;
+}
+
+.navigazione--sezioni a:first-child {
+  margin-left: -0.75rem;
+}
+
+.navigazione .pulsante-pdf,
+.navigazione .pulsante-pdf:hover {
+  margin-left: 0.35rem;
+  background: var(--accento);
+  color: var(--carta);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}
+
+.navigazione a:focus-visible {
+  outline-offset: -2px;
 }
 
 /* ---------- Fondo pagina ------------------------------------------------- */
@@ -199,32 +242,64 @@ img {
 
 .copertina {
   padding-block: clamp(3rem, 8vw, 5.5rem) 2rem;
-  text-align: center;
-  border-bottom: 1px solid var(--bordo);
-  background:
-    radial-gradient(ellipse at top, color-mix(in srgb, var(--accento) 7%, transparent), transparent 60%),
-    var(--carta);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  background: var(--copertina);
+  color: var(--copertina-testo);
+}
+
+.copertina h1 {
+  font-size: clamp(2.5rem, 7vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-bottom: 1.4rem;
+}
+
+.copertina :focus-visible {
+  outline-color: var(--limone);
+}
+
+/* L'azione principale della home: il giallo si usa solo qui. */
+.pulsante-libro {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  background: var(--limone);
+  color: #13211c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pulsante-libro:hover {
+  background: color-mix(in srgb, var(--limone) 80%, white);
+}
+
+.copertina .avviso {
+  color: var(--inchiostro);
 }
 
 .copertina__occhiello {
-  text-transform: uppercase;
-  letter-spacing: 0.24em;
-  font-size: 0.72rem;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--accento);
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
+}
+
+.copertina .copertina__occhiello {
+  color: var(--limone);
 }
 
 .copertina p.sottotitolo {
-  max-width: 42ch;
-  margin: 0 auto;
-  color: var(--inchiostro-tenue);
+  max-width: 48ch;
+  margin: 0;
+  color: var(--copertina-tenue);
   font-size: 1.08rem;
 }
 
 .copertina__numeri {
   display: flex;
   gap: 2.5rem;
-  justify-content: center;
   margin-top: 2.5rem;
   flex-wrap: wrap;
 }
@@ -236,16 +311,14 @@ img {
 }
 
 .numero b {
-  font-family: var(--serif);
+  font-family: var(--titoli);
   font-size: 2rem;
   line-height: 1;
 }
 
 .numero span {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--inchiostro-tenue);
+  font-size: 0.85rem;
+  color: var(--copertina-tenue);
 }
 
 /* ---------- Griglie ------------------------------------------------------ */
@@ -288,11 +361,18 @@ img {
 .card-sezione:hover {
   transform: translateY(-2px);
   box-shadow: var(--ombra);
-  border-color: color-mix(in srgb, var(--accento) 40%, var(--bordo));
+  border-color: color-mix(in srgb, var(--tinta, var(--accento)) 60%, var(--bordo));
 }
 
 .card-sezione__emoji {
-  font-size: 1.6rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tinta, var(--accento)) var(--forza-tinta), var(--carta-scheda));
+  font-size: 1.5rem;
   line-height: 1;
 }
 
@@ -310,10 +390,19 @@ img {
 .card-sezione__conteggio {
   margin-top: auto;
   padding-top: 0.75rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--accento);
+}
+
+.card-ricetta__sezione {
+  align-self: flex-start;
+  margin-bottom: 0.3rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta, var(--accento)) var(--forza-tinta), var(--carta-scheda));
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 .card-ricetta {
@@ -331,6 +420,7 @@ img {
 .card-ricetta:hover {
   transform: translateY(-2px);
   box-shadow: var(--ombra);
+  border-color: color-mix(in srgb, var(--tinta, var(--accento)) 60%, var(--bordo));
 }
 
 .card-ricetta h3 {
@@ -382,7 +472,7 @@ img {
 }
 
 .etichetta--facile {
-  color: var(--oliva);
+  color: var(--conferma);
 }
 
 .etichetta--revisione {
@@ -435,8 +525,7 @@ img {
 
 .contributo__testo {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 1.08rem;
+  font-size: 1rem;
 }
 
 .contributo__firma {
@@ -457,7 +546,6 @@ img {
 
 .nota-passaggio p {
   margin: 0;
-  font-family: var(--serif);
   font-size: 1rem;
 }
 
@@ -471,8 +559,7 @@ img {
 .contributi__vuoto {
   margin: 0;
   color: var(--inchiostro-tenue);
-  font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 1rem;
   max-width: 56ch;
 }
 
@@ -635,9 +722,7 @@ img {
 
 .ricetta__firma {
   color: var(--inchiostro-tenue);
-  font-style: italic;
-  font-family: var(--serif);
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .ricetta__descrizione {
@@ -672,7 +757,7 @@ img {
 
 .dati-rapidi dd {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--titoli);
   font-size: 1.2rem;
   font-variant-numeric: tabular-nums;
 }
@@ -693,7 +778,7 @@ img {
 
 .colonna-laterale {
   position: sticky;
-  top: 5.5rem;
+  top: 7.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -801,17 +886,17 @@ img {
 
 .passaggi li::before {
   content: counter(passaggio);
-  font-family: var(--serif);
+  font-family: var(--titoli);
   font-size: 1.35rem;
   line-height: 1;
+  font-weight: 700;
   color: var(--accento);
-  border: 1px solid color-mix(in srgb, var(--accento) 30%, transparent);
-  border-radius: 50%;
+  border-radius: 12px;
   width: 2.4rem;
   height: 2.4rem;
   display: grid;
   place-items: center;
-  background: var(--carta-scheda);
+  background: var(--accento-tenue);
 }
 
 .passaggi h3 {
@@ -895,8 +980,7 @@ img {
   border-left: 3px solid var(--accento);
   padding: 0.2rem 0 0.2rem 1.2rem;
   color: var(--inchiostro-tenue);
-  font-family: var(--serif);
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .blocco-note h2 {
@@ -921,8 +1005,7 @@ img {
   margin: 1.5rem 0;
   padding-left: 1.2rem;
   border-left: 3px solid var(--bordo);
-  font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: 1rem;
   color: var(--inchiostro-tenue);
 }
 
@@ -948,8 +1031,7 @@ img {
 
 .autore-scheda .nota {
   color: var(--inchiostro-tenue);
-  font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 1rem;
   margin-block: 0.75rem;
 }
 
@@ -1007,6 +1089,17 @@ img {
 }
 
 /* ---------- Stampa dalla singola scheda ---------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-sezione,
+  .card-ricetta {
+    transition: none;
+  }
+}
 
 @media print {
   .testata,
@@ -1131,8 +1224,8 @@ img {
 
 /* I passaggi aggiunti ora si distinguono da quelli gia' nella ricetta. */
 .editor-passo[data-nuovo] {
-  border-color: color-mix(in srgb, var(--oliva) 55%, transparent);
-  background: color-mix(in srgb, var(--oliva) 7%, var(--carta-scheda));
+  border-color: color-mix(in srgb, var(--conferma) 55%, transparent);
+  background: color-mix(in srgb, var(--conferma) 7%, var(--carta-scheda));
 }
 
 .editor-passo__testata {
@@ -1180,9 +1273,10 @@ img {
   cursor: default;
 }
 
-.editor-passo__elimina:hover:not(:disabled) {
-  border-color: var(--accento);
-  background: var(--accento-tenue);
+.editor-passo__azioni .editor-passo__elimina:hover:not(:disabled) {
+  border-color: var(--errore);
+  background: var(--errore-tenue);
+  color: var(--errore);
 }
 
 .editor-passo__titolo,
@@ -1329,12 +1423,12 @@ img {
 }
 
 .editor__stato[data-tipo='errore'] {
-  color: var(--accento);
+  color: var(--errore);
   font-weight: 500;
 }
 
 .editor__stato[data-tipo='fatto'] {
-  color: var(--oliva);
+  color: var(--conferma);
   font-weight: 500;
 }
 

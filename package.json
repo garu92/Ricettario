@@ -20,6 +20,7 @@
     "rilascio": "node scripts/calcola-versione.mjs --applica && npm run pdf"
   },
   "dependencies": {
+    "@fontsource/bricolage-grotesque": "^6.0.3",
     "@fontsource/eb-garamond": "^5.2.5",
     "@fontsource/inter": "^5.2.5",
     "astro": "^5.13.0",

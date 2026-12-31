@@ -35,7 +35,11 @@ const autoriPerId = await mappaAutori();
         ) : (
           <div class="griglia" style="margin-top:2rem">
             {ricette.map((r) => (
-              <CardRicetta ricetta={r} autore={autoriPerId.get(r.data.autore.id)?.data.nome} />
+              <CardRicetta
+                ricetta={r}
+                autore={autoriPerId.get(r.data.autore.id)?.data.nome}
+                mostraSezione={false}
+              />
             ))}
           </div>
         )
